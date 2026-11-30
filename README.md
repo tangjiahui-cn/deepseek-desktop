@@ -26,7 +26,13 @@ DeepSeek Desktop 是基于 DeepSeek API 的聊天应用，同时提供静态 Web
 
 ## 截图（桌面端）
 
+主界面：左侧「全部 / 收藏夹 / 书签」标签页，标签行右侧可直接搜索当前标签页。
+
 ![DeepSeek Desktop 主界面](docs/images/app.webp)
+
+设置：通用设置、个性化、记忆、数据管理与版本信息分组。
+
+![DeepSeek Desktop 设置页](docs/images/settings.webp)
 
 ## 快速开始
 

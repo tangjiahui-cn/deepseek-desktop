@@ -26,7 +26,13 @@ DeepSeek Desktop is a chat app powered by the DeepSeek API, available as a stati
 
 ## Screenshot (Desktop)
 
+Main window: the All / Favorites / Bookmarks tabs on the left, with search for the current tab at the end of the tab row.
+
 ![DeepSeek Desktop main window](docs/images/app.webp)
+
+Settings: General, Personalization, Memory, Data and version information.
+
+![DeepSeek Desktop settings](docs/images/settings.webp)
 
 ## Quick start
 
