@@ -14,14 +14,18 @@ import type { SessionSummary } from '../../services/chat/types.js'
 import { IconButton } from '../base/IconButton.js'
 import { Menu } from '../base/Menu.js'
 import { closeMobileSider } from './mobileSiderState.js'
+import { Highlight } from './Highlight.js'
 import styles from './SessionItem.module.css'
 
 export const SessionItem = memo(function SessionItem({
   session,
+  keyword,
   active,
   onDelete,
 }: {
   session: SessionSummary
+  /** 搜索关键词，命中部分以高亮渲染 */
+  keyword: string
   active: boolean
   onDelete: () => void
 }) {
@@ -69,7 +73,9 @@ export const SessionItem = memo(function SessionItem({
           <IconStarFill16 />
         </span>
       ) : null}
-      <div className={styles.title}>{displayTitle}</div>
+      <div className={styles.title}>
+        <Highlight text={displayTitle} keyword={keyword} />
+      </div>
       <div className={styles.action} onClick={(event) => event.stopPropagation()}>
         <Menu
           onOpenChange={setMenuOpen}

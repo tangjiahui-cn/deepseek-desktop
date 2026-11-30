@@ -4,18 +4,27 @@ declare const styles: {
   readonly appName: string
   readonly newChat: string
   readonly newChatIcon: string
+  readonly tabsRow: string
   readonly tabs: string
+  readonly tabsHidden: string
   readonly tab: string
   readonly tabActive: string
+  readonly searchEntry: string
+  readonly searchEntryHidden: string
+  readonly searchField: string
+  readonly searchFieldOpen: string
+  readonly searchIcon: string
+  readonly searchInput: string
+  readonly searchClear: string
   readonly listWrap: string
   readonly list: string
   readonly empty: string
   readonly section: string
   readonly sectionHeader: string
-  readonly bookmarkEmpty: string
-  readonly bookmarkEmptyIcon: string
-  readonly bookmarkEmptyTitle: string
-  readonly bookmarkEmptyHint: string
+  readonly emptyState: string
+  readonly emptyStateIcon: string
+  readonly emptyStateTitle: string
+  readonly emptyStateHint: string
   readonly bottom: string
   readonly settings: string
   readonly settingsIcon: string

@@ -22,6 +22,13 @@ export const en = {
   siderBookmarksEmpty: 'No bookmarks yet',
   siderBookmarksEmptyHintLine1: 'Click the bookmark icon under an answer',
   siderBookmarksEmptyHintLine2: 'to save it here',
+  siderSearchOpen: 'Search',
+  siderSearchPlaceholderAll: 'Search all chats',
+  siderSearchPlaceholderFavorites: 'Search favorites',
+  siderSearchPlaceholderBookmarks: 'Search bookmarks',
+  siderSearchClear: 'Clear search',
+  siderSearchEmptyTitle: 'No matches',
+  siderSearchEmptyHint: 'Try a different keyword',
   deleteSessionModalContentTitle: 'Delete chat?',
   deleteSessionWithFilesDescription:
     'This chat and its uploaded files will be permanently deleted and cannot be recovered. Delete this chat?',

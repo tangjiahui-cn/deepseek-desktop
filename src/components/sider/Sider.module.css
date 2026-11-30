@@ -79,13 +79,27 @@
   margin-right: 6px;
 }
 
-.tabs {
+.tabsRow {
+  position: relative;
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 4px;
   height: 28px;
   margin-top: 12px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  min-width: 0;
+  transition: opacity 0.14s var(--ds-ease-in-out);
+}
+
+.tabsHidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .tab {
@@ -123,6 +137,111 @@
   &:hover {
     color: var(--dsw-alias-label-primary);
     background-color: var(--dsw-specific-sidebar-nav-item-hover);
+  }
+}
+
+/* 收起时是标签行右侧的图标，鼠标移入后在原地展开成占满整行的输入框 */
+.searchEntry {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transition: opacity 0.1s var(--ds-ease-in-out);
+}
+
+.searchEntryHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.searchField {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0 4px 0 7px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--dsw-specific-sidebar-nav-item-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.18s var(--ds-ease-in-out),
+    opacity 0.12s var(--ds-ease-in-out),
+    border-color 0.12s var(--ds-ease-in-out);
+
+  &:focus-within {
+    border-color: var(--dsw-alias-border-l3);
+  }
+}
+
+.searchFieldOpen {
+  width: 100%;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.searchIcon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--dsw-alias-label-tertiary);
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+  caret-color: var(--dsw-alias-brand-text);
+
+  &::placeholder {
+    color: var(--dsw-alias-label-caption);
+  }
+}
+
+.searchClear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+  outline: none;
+
+  &:hover {
+    color: var(--dsw-alias-label-primary);
+    background-color: var(--dsw-alias-interactive-bg-active);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--dsw-alias-button-primary-fill);
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
   }
 }
 
@@ -178,7 +297,7 @@
   user-select: none;
 }
 
-.bookmarkEmpty {
+.emptyState {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -190,7 +309,7 @@
   text-align: center;
 }
 
-.bookmarkEmptyIcon {
+.emptyStateIcon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,14 +326,14 @@
   }
 }
 
-.bookmarkEmptyTitle {
+.emptyStateTitle {
   font-size: 13px;
   line-height: 20px;
   font-weight: 500;
   color: var(--dsw-alias-label-secondary);
 }
 
-.bookmarkEmptyHint {
+.emptyStateHint {
   margin-top: 4px;
   font-size: 12px;
   line-height: 18px;
@@ -324,6 +443,24 @@
     font-size: 14px;
   }
 
+  .tabsRow {
+    height: 36px;
+  }
+
+  .searchEntry {
+    width: 36px;
+    height: 36px;
+  }
+
+  .searchField {
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .searchInput {
+    font-size: 16px;
+  }
+
   .sectionHeader {
     padding: 4px 10px 3px;
     font-size: 14px;
@@ -355,12 +492,12 @@
     line-height: 22px;
   }
 
-  .bookmarkEmptyTitle {
+  .emptyStateTitle {
     font-size: 14px;
     line-height: 21px;
   }
 
-  .bookmarkEmptyHint {
+  .emptyStateHint {
     font-size: 13px;
     line-height: 19px;
   }

@@ -1,0 +1,6 @@
+.mark {
+  border-radius: 3px;
+  background-color: rgba(57, 100, 254, 0.16);
+  background-color: color-mix(in srgb, var(--dsw-alias-brand-primary) 18%, transparent);
+  color: inherit;
+}
